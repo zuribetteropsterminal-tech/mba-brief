@@ -5,8 +5,11 @@
 body {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #f5f1e8;
-  color: #1f1b16;
+  background:
+    radial-gradient(circle at top left, rgba(108, 92, 231, 0.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(255, 184, 108, 0.2), transparent 24%),
+    #0f1220;
+  color: #eff2ff;
 }
 
 button,
@@ -25,67 +28,134 @@ button {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 360px 1fr;
   min-height: 100vh;
 }
 
 .sidebar {
-  padding: 40px 28px;
-  background: #ebe4d6;
-  border-right: 1px solid rgba(31, 27, 22, 0.08);
+  padding: 32px 24px;
+  background: rgba(8, 10, 19, 0.78);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
+  backdrop-filter: blur(18px);
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #7f6e56;
+.sidebar-block,
+.panel,
+.hero-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background: rgba(20, 24, 40, 0.82);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
 }
 
-h1,
-h2,
-h3,
+.brand-block {
+  padding: 24px;
+}
+
+.hero-card {
+  padding: 24px;
+  background:
+    linear-gradient(160deg, rgba(108, 92, 231, 0.26), rgba(255, 184, 108, 0.12)),
+    rgba(20, 24, 40, 0.92);
+}
+
+.hero-card h2,
+.panel h2,
+.panel h3,
+.sidebar h1,
+.sidebar h2,
+.sidebar h3,
 p {
   margin-top: 0;
 }
 
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a7b0d6;
+}
+
 h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.4rem;
-  line-height: 1.05;
+  font-size: 2.5rem;
+  line-height: 1.02;
   margin-bottom: 14px;
 }
 
 h2 {
-  font-family: Georgia, 'Times New Roman', serif;
   font-size: 2rem;
-  line-height: 1.1;
-  margin-bottom: 16px;
+  line-height: 1.08;
+  margin-bottom: 12px;
 }
 
 h3 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1.2;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .intro,
 .summary,
-.lesson-body p,
+.panel p,
+.option-card span,
+.lesson-card p,
 .lesson-preview p,
 .mini-card p,
-.empty-state,
-.callout p,
-.reflection p,
-.panel p,
-.lesson-card p {
-  color: #4d4337;
-  line-height: 1.65;
+.empty-state {
+  color: #c6cbea;
+  line-height: 1.7;
+}
+
+.status-pill,
+.chips span,
+.tag-chip,
+.lesson-card-top span,
+.challenge-score span,
+.stats-grid span,
+.progress-hero span,
+.source-note span,
+.panel-label {
+  color: #cbd3f7;
+  font-size: 0.88rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 14px;
+}
+
+.hero-metrics,
+.stats-grid,
+.progress-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-metrics div,
+.stats-grid div,
+.progress-hero div,
+.source-note {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.hero-metrics strong,
+.stats-grid strong,
+.progress-hero strong,
+.challenge-score strong,
+.result-mini-card strong {
+  display: block;
+  font-size: 1.25rem;
+  color: #ffffff;
 }
 
 .nav-tabs {
@@ -96,159 +166,185 @@ h3 {
 
 .nav-tabs button,
 .actions button,
+.text-button,
 select {
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 13px 16px;
 }
 
 .nav-tabs button {
-  background: rgba(255, 255, 255, 0.45);
-  color: #3f352b;
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef1ff;
   text-align: left;
   transition: 160ms ease;
 }
 
 .nav-tabs button.active,
 .nav-tabs button:hover {
-  background: #1f1b16;
-  color: #f7f3eb;
+  background: linear-gradient(135deg, #6c5ce7, #8e7dff);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .content {
   padding: 34px;
 }
 
+.stack-layout {
+  display: grid;
+  gap: 22px;
+}
+
 .panel {
-  background: rgba(255, 251, 245, 0.88);
-  border: 1px solid rgba(31, 27, 22, 0.08);
-  border-radius: 28px;
   padding: 30px;
-  box-shadow: 0 14px 40px rgba(31, 27, 22, 0.06);
 }
 
 .compact-panel {
   padding: 20px;
 }
 
-.panel-label {
-  display: block;
-  font-size: 0.9rem;
-  color: #7f6e56;
-  margin-bottom: 12px;
-}
-
-.stats-grid,
-.progress-hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.stats-grid div,
-.progress-hero div {
-  background: #f7f1e5;
-  border-radius: 18px;
-  padding: 14px;
-}
-
-.stats-grid strong,
-.progress-hero strong {
-  display: block;
-  font-size: 1.4rem;
-  margin-bottom: 4px;
-}
-
-.stats-grid span,
-.progress-hero span,
-.lesson-card-top span,
-.mini-card span,
-.chips span {
-  color: #7f6e56;
-  font-size: 0.92rem;
-}
-
-.lesson-header,
+.section-topbar,
 .library-topbar {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   align-items: flex-start;
 }
 
-.chips {
+.chips,
+.tag-row {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
 .chips span,
-.mini-card span,
-.lesson-card-top span {
-  background: #f1e8d8;
-  padding: 7px 10px;
+.tag-chip {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 12px;
   border-radius: 999px;
+}
+
+.pill-card,
+.result-card,
+.callout,
+.mini-card,
+.lesson-card,
+.lesson-preview,
+.source-note,
+.deep-section,
+.option-card {
+  border-radius: 22px;
+}
+
+.pill-card,
+.result-card,
+.deep-section,
+.source-note,
+.mini-card,
+.lesson-preview {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .lesson-label {
   margin-bottom: 8px;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7f6e56;
+  color: #aeb7df;
 }
 
-.lesson-body {
-  margin: 24px 0;
+.challenge-panel,
+.resolution-panel,
+.deep-dive-panel,
+.saved-panel,
+.progress-panel,
+.library-panel,
+.ranking-hero,
+.intro-panel {
+  overflow: hidden;
 }
 
-.callout,
-.reflection,
-.lesson-preview,
-.lesson-card,
-.mini-card {
-  border-radius: 22px;
+.challenge-prompt {
+  font-size: 1.05rem;
+  color: #eef2ff;
+  margin-bottom: 20px;
 }
 
-.callout,
-.reflection {
-  padding: 20px;
-  margin-top: 18px;
+.challenge-score {
+  text-align: right;
 }
 
-.callout {
-  background: #f2eadc;
+.option-grid {
+  display: grid;
+  gap: 14px;
 }
 
-.callout.subtle {
-  background: #f8f4ec;
+.option-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #eff2ff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+  transition: 180ms ease;
 }
 
-.reflection {
-  background: #1f1b16;
+.option-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(142, 125, 255, 0.7);
+  background: rgba(108, 92, 231, 0.15);
 }
 
-.reflection p,
-.reflection .lesson-label {
-  color: #f7f3eb;
+.option-card:disabled {
+  cursor: default;
 }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 28px;
+.option-card.chosen {
+  border-color: rgba(255, 184, 108, 0.9);
 }
 
-.actions button,
-.text-button {
-  background: #1f1b16;
-  color: #f7f3eb;
+.option-card.correct {
+  border-color: rgba(90, 255, 178, 0.9);
+  background: rgba(35, 122, 87, 0.22);
 }
 
-.actions button.secondary,
-.text-button {
-  background: #ece2d3;
-  color: #2f271e;
+.option-letter {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+
+.result-card {
+  margin-top: 20px;
+}
+
+.result-card.win {
+  background: rgba(32, 129, 96, 0.22);
+  border: 1px solid rgba(90, 255, 178, 0.25);
+}
+
+.result-card.lose {
+  background: rgba(163, 62, 77, 0.24);
+  border: 1px solid rgba(255, 138, 155, 0.25);
+}
+
+.deep-dive-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.deep-section h3 {
+  margin-bottom: 12px;
 }
 
 .library-layout {
@@ -258,111 +354,145 @@ select {
   gap: 22px;
 }
 
-.lesson-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-height: 70vh;
-  overflow: auto;
-  padding-right: 4px;
+.lesson-list,
+.simple-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.two-col-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.top-gap {
+  margin-top: 16px;
 }
 
 .lesson-card {
-  width: 100%;
   padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   text-align: left;
-  background: #fcf9f4;
-  border: 1px solid rgba(31, 27, 22, 0.08);
+  color: #eff2ff;
 }
 
-.lesson-card.selected {
-  border-color: #8d7759;
-  box-shadow: 0 10px 24px rgba(141, 119, 89, 0.15);
+.lesson-card.selected,
+.lesson-card:hover {
+  border-color: rgba(142, 125, 255, 0.7);
+  background: rgba(108, 92, 231, 0.12);
+}
+
+.lesson-card.locked {
+  opacity: 0.66;
 }
 
 .lesson-card-top {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
-}
-
-.lesson-card strong {
-  display: block;
-  font-size: 1.1rem;
   margin-bottom: 10px;
 }
 
 .lesson-preview {
-  background: #fffdf8;
-  border: 1px solid rgba(31, 27, 22, 0.08);
-  padding: 24px;
-}
-
-.simple-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 18px;
-  margin-top: 24px;
 }
 
-.mini-card {
-  background: #fcf9f4;
-  border: 1px solid rgba(31, 27, 22, 0.08);
-  padding: 20px;
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
+.actions button,
 .text-button {
-  margin-top: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  background: linear-gradient(135deg, #6c5ce7, #8e7dff);
+  color: #ffffff;
+}
+
+.actions button.secondary,
+.text-button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eff2ff;
 }
 
 .progress-bar {
+  margin-top: 20px;
   height: 14px;
-  margin: 26px 0 10px;
-  background: #eadfce;
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
 .progress-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #8f7755, #1f1b16);
   border-radius: inherit;
+  background: linear-gradient(90deg, #ffb86c, #8e7dff);
 }
 
-.empty-state {
-  margin-top: 8px;
+.result-mini-card strong {
+  margin-top: 10px;
 }
 
-@media (max-width: 980px) {
+select {
+  background: rgba(255, 255, 255, 0.06);
+  color: #eff2ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1080px) {
   .app-shell {
     grid-template-columns: 1fr;
   }
 
   .sidebar {
     border-right: 0;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .content {
-    padding: 18px;
-  }
-
-  .lesson-header,
-  .library-topbar,
   .library-layout {
     grid-template-columns: 1fr;
-    display: grid;
+  }
+}
+
+@media (max-width: 720px) {
+  .content,
+  .sidebar {
+    padding: 20px;
   }
 
-  .library-layout {
-    gap: 18px;
+  .panel,
+  .brand-block,
+  .hero-card {
+    padding: 22px;
   }
 
-  .lesson-list {
-    max-height: none;
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  .hero-metrics,
+  .stats-grid,
+  .progress-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-topbar,
+  .library-topbar {
+    flex-direction: column;
+  }
+
+  .option-card {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .option-letter {
+    width: 40px;
+    height: 40px;
   }
 }

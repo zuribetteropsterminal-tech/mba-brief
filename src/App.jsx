@@ -1,314 +1,271 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import { gameDays, learningPaths } from './content'
 
-const lessons = [
-  {
-    id: 'batna',
-    category: 'Negociación',
-    level: 'Base',
-    readTime: '2 min',
-    title: 'BATNA',
-    summary:
-      'Tu fuerza en una negociación depende mucho menos de tu carisma que de la alternativa real que tienes si no hay acuerdo.',
-    whyItMatters:
-      'Sin alternativa clara, negocias con ansiedad. Con una alternativa fuerte, puedes decidir mejor y ceder menos.',
-    body: [
-      'BATNA significa Best Alternative To a Negotiated Agreement. Es la mejor opción disponible si la negociación actual fracasa.',
-      'Mucha gente entra en una negociación pensando solo en lo que quiere obtener. El problema es que, cuando la conversación se complica, esa ambición no protege nada. Lo que de verdad protege es saber qué harás si no firmas.',
-      'Una BATNA fuerte no garantiza que ganes, pero sí evita que aceptes un mal acuerdo por presión, prisa o miedo a perder la oportunidad.',
-    ],
-    example:
-      'Si un cliente te presiona con honorarios bajos pero tienes otros dos asuntos en fase avanzada, tu margen para plantarte mejora muchísimo.',
-    apply:
-      'Antes de negociar, escribe tres líneas: cuál es tu alternativa, cuánto vale y en qué punto prefieres levantarte de la mesa.',
-    reflection:
-      '¿En qué negociación actual estás entrando sin haber definido bien tu alternativa?',
-  },
-  {
-    id: 'unit-economics',
-    category: 'Finanzas',
-    level: 'Base',
-    readTime: '3 min',
-    title: 'Unit economics',
-    summary:
-      'Un negocio puede crecer mucho y seguir destruyendo valor si cada cliente aporta menos de lo que cuesta captarlo y servirlo.',
-    whyItMatters:
-      'Te obliga a mirar la economía real del negocio, no solo ingresos, hype o volumen.',
-    body: [
-      'Los unit economics analizan si una unidad básica del negocio —un cliente, un pedido, una suscripción— crea valor o lo quema.',
-      'En negocios de suscripción, una pregunta esencial es si el LTV supera con holgura al CAC. En negocios transaccionales, importa mucho el margen después de todos los costes relevantes, no solo el precio de venta.',
-      'Si la unidad no funciona, escalar solo multiplica el problema. Y si sí funciona, el crecimiento tiene una base mucho más sana.',
-    ],
-    example:
-      'Una app puede presumir de 10.000 usuarios nuevos al mes, pero si el coste de captación es alto y la retención baja, el crecimiento es engañoso.',
-    apply:
-      'Pregunta siempre: ¿cuánto me cuesta captar una unidad?, ¿cuánto me deja?, ¿y durante cuánto tiempo?',
-    reflection:
-      '¿Qué métrica te haría ver en dos minutos si un negocio realmente funciona o solo parece que funciona?',
-  },
-  {
-    id: 'positioning',
-    category: 'Estrategia',
-    level: 'Base',
-    readTime: '2 min',
-    title: 'Posicionamiento',
-    summary:
-      'Posicionarte no es gustarle a todo el mundo. Es ocupar una idea clara en la mente de un tipo concreto de persona.',
-    whyItMatters:
-      'Cuando el posicionamiento es difuso, el mercado no entiende por qué elegirte y acabas compitiendo por precio.',
-    body: [
-      'Una marca o producto bien posicionado responde con claridad a tres preguntas: para quién es, qué problema resuelve y por qué es distinto.',
-      'El posicionamiento simplifica la decisión. No necesariamente te hace más grande, pero sí más recordable y defendible.',
-      'Intentar servir a todos suele producir mensajes blandos, propuestas confusas y ventas más difíciles.',
-    ],
-    example:
-      'No es lo mismo “app para aprender negocios” que “app de microaprendizaje MBA en texto para profesionales ocupados que quieren aprender 5 minutos al día”.',
-    apply:
-      'Intenta describir tu producto en una sola frase concreta. Si no puedes, probablemente el mercado tampoco lo verá claro.',
-    reflection:
-      'Si tuvieras que escoger una sola idea que la gente asocie con tu producto, ¿cuál sería?',
-  },
-  {
-    id: 'bottleneck',
-    category: 'Operaciones',
-    level: 'Base',
-    readTime: '2 min',
-    title: 'Cuello de botella',
-    summary:
-      'Un sistema no mejora por optimizarlo todo a la vez, sino por detectar qué parte está frenando el flujo completo.',
-    whyItMatters:
-      'Te evita dispersarte y te ayuda a enfocar recursos donde de verdad cambia el rendimiento del sistema.',
-    body: [
-      'En operaciones, el rendimiento global suele venir limitado por el punto más lento o más saturado del proceso.',
-      'Optimizar tareas que no son el cuello de botella puede dar sensación de progreso sin generar mejora real.',
-      'La lógica correcta es identificar qué restringe el sistema, aliviarlo y volver a medir.',
-    ],
-    example:
-      'Si un despacho capta clientes con facilidad pero tarda demasiado en preparar documentación, el problema no es comercial: es operativo.',
-    apply:
-      'Mira tu proceso principal y pregúntate dónde se acumulan esperas, retrabajos o decisiones pendientes.',
-    reflection:
-      '¿Cuál es hoy el punto de fricción que más limita tu avance, aunque no sea el más visible?',
-  },
-  {
-    id: 'incentives',
-    category: 'Liderazgo',
-    level: 'Base',
-    readTime: '3 min',
-    title: 'Incentivos',
-    summary:
-      'La gente responde menos a lo que dices que a lo que realmente premias, toleras o castigas.',
-    whyItMatters:
-      'Muchos problemas de cultura o ejecución no son de actitud; son de diseño de incentivos.',
-    body: [
-      'Los incentivos moldean comportamientos. Si mides una cosa pero dices valorar otra, el equipo tenderá a seguir la métrica que afecta su realidad.',
-      'Esto no se limita al dinero. También cuentan reconocimiento, autonomía, prestigio, visibilidad, estabilidad o miedo al error.',
-      'Una organización madura revisa si los incentivos empujan hacia el resultado deseado o generan conductas perversas.',
-    ],
-    example:
-      'Si premias solo facturación, no te extrañe que se descuide la calidad del servicio o la rentabilidad del asunto.',
-    apply:
-      'Cuando algo no funciona, revisa primero qué comportamiento está siendo recompensado en la práctica.',
-    reflection:
-      '¿Qué conducta estás fomentando sin querer por cómo mides o reconoces resultados?',
-  },
-  {
-    id: 'cashflow',
-    category: 'Finanzas',
-    level: 'Base',
-    readTime: '2 min',
-    title: 'Flujo de caja',
-    summary:
-      'El beneficio puede ser una promesa contable; la caja decide si el negocio respira hoy.',
-    whyItMatters:
-      'Muchos negocios viables en papel se asfixian por cobrar tarde, invertir mal o crecer sin colchón.',
-    body: [
-      'El flujo de caja mira entradas y salidas reales de dinero. No basta con vender: importa cuándo cobras, cuándo pagas y cuánto capital inmovilizas mientras tanto.',
-      'Una empresa rentable puede sufrir si financia demasiado a clientes, acumula stock o asume costes fijos antes de consolidar ingresos.',
-      'La caja no sustituye a la estrategia, pero sí impone la realidad operativa.',
-    ],
-    example:
-      'Un negocio B2B que factura bien pero cobra a 90 días puede entrar en tensión si los costes salariales y operativos son mensuales.',
-    apply:
-      'Mira siempre tres cosas: calendario de cobros, calendario de pagos y colchón disponible.',
-    reflection:
-      '¿Qué riesgo de caja podría aparecer aunque tus números de facturación parezcan sanos?',
-  },
-]
-
-const categories = ['Todas', ...new Set(lessons.map((lesson) => lesson.category))]
+const defaultDayId = gameDays[0].id
+const categories = ['Todas', ...new Set(gameDays.map((day) => day.category))]
 
 function App() {
-  const [activeTab, setActiveTab] = useState('today')
+  const [activeTab, setActiveTab] = useState('play')
   const [selectedCategory, setSelectedCategory] = useState('Todas')
-  const [savedIds, setSavedIds] = useState(() => {
-    const raw = localStorage.getItem('mba-brief:saved')
-    return raw ? JSON.parse(raw) : []
-  })
-  const [readIds, setReadIds] = useState(() => {
-    const raw = localStorage.getItem('mba-brief:read')
-    return raw ? JSON.parse(raw) : []
-  })
-  const [selectedLessonId, setSelectedLessonId] = useState(lessons[0].id)
+  const [selectedDayId, setSelectedDayId] = useState(defaultDayId)
+  const [savedIds, setSavedIds] = useState(() => readJson('mba-brief:saved', []))
+  const [completedIds, setCompletedIds] = useState(() => readJson('mba-brief:completed', []))
+  const [answers, setAnswers] = useState(() => readJson('mba-brief:answers', {}))
 
   useEffect(() => {
     localStorage.setItem('mba-brief:saved', JSON.stringify(savedIds))
   }, [savedIds])
 
   useEffect(() => {
-    localStorage.setItem('mba-brief:read', JSON.stringify(readIds))
-  }, [readIds])
+    localStorage.setItem('mba-brief:completed', JSON.stringify(completedIds))
+  }, [completedIds])
 
-  const todayLesson = useMemo(() => {
-    const dayIndex = new Date().getDate() % lessons.length
-    return lessons[dayIndex]
+  useEffect(() => {
+    localStorage.setItem('mba-brief:answers', JSON.stringify(answers))
+  }, [answers])
+
+  const todayGame = useMemo(() => {
+    const dayIndex = new Date().getDate() % gameDays.length
+    return gameDays[dayIndex]
   }, [])
 
-  const selectedLesson = lessons.find((lesson) => lesson.id === selectedLessonId) || todayLesson
+  const selectedDay = gameDays.find((day) => day.id === selectedDayId) || todayGame
 
-  const filteredLessons =
+  const filteredGames =
     selectedCategory === 'Todas'
-      ? lessons
-      : lessons.filter((lesson) => lesson.category === selectedCategory)
+      ? gameDays
+      : gameDays.filter((day) => day.category === selectedCategory)
 
-  const savedLessons = lessons.filter((lesson) => savedIds.includes(lesson.id))
-  const readLessons = lessons.filter((lesson) => readIds.includes(lesson.id))
+  const savedGames = gameDays.filter((day) => savedIds.includes(day.id))
+  const completedGames = gameDays.filter((day) => completedIds.includes(day.id))
 
-  const toggleSaved = (lessonId) => {
+  const answeredToday = answers[todayGame.id]
+  const completionRate = Math.round((completedIds.length / gameDays.length) * 100)
+  const totalXp = completedGames.reduce((sum, day) => sum + getEarnedXp(day, answers[day.id]), 0)
+  const streak = calculateStreak(completedIds)
+  const rankingLabel = getRanking(totalXp)
+  const unlockedCount = Math.max(1, Math.min(gameDays.length, Math.floor(totalXp / 120) + 1))
+  const nextCase = gameDays[Math.min(unlockedCount - 1, gameDays.length - 1)]
+  const nextRankXp = getNextRankXp(totalXp)
+  const nextUnlockXp = unlockedCount >= gameDays.length ? null : unlockedCount * 120
+  const pathProgress = learningPaths.map((path) => {
+    const pathGames = gameDays.filter((day) => day.pathId === path.id)
+    const completed = pathGames.filter((day) => completedIds.includes(day.id)).length
+    return {
+      ...path,
+      total: pathGames.length,
+      completed,
+      percent: Math.round((completed / pathGames.length) * 100),
+    }
+  })
+  const campaignStatus = getCampaignStatus(totalXp)
+
+  const challengeResolved = Boolean(answeredToday)
+  const isTodayCorrect = answeredToday === todayGame.challenge.correctId
+
+  const handleAnswer = (dayId, answerId) => {
+    setAnswers((current) => ({ ...current, [dayId]: answerId }))
+    setCompletedIds((current) => (current.includes(dayId) ? current : [...current, dayId]))
+  }
+
+  const toggleSaved = (dayId) => {
     setSavedIds((current) =>
-      current.includes(lessonId)
-        ? current.filter((id) => id !== lessonId)
-        : [...current, lessonId],
+      current.includes(dayId) ? current.filter((id) => id !== dayId) : [...current, dayId],
     )
   }
-
-  const markRead = (lessonId) => {
-    setReadIds((current) => (current.includes(lessonId) ? current : [...current, lessonId]))
-  }
-
-  const completionRate = Math.round((readIds.length / lessons.length) * 100)
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div>
+        <div className="sidebar-block brand-block">
           <p className="eyebrow">MBA Brief</p>
-          <h1>Microlearning MBA en texto, sin ruido.</h1>
+          <h1>El juego diario para pensar como dirección.</h1>
           <p className="intro">
-            Una primera versión pensada para leer poco, entender bien y volver a lo importante.
+            Una app en español para managers y perfiles de dirección que quieren entrenar criterio,
+            estrategia y toma de decisiones con casos reales, retos y aprendizaje exigente.
           </p>
         </div>
 
+        <section className="hero-card">
+          <span className="status-pill">Reto diario · nivel MBA</span>
+          <h2>{todayGame.title}</h2>
+          <p>{todayGame.microLesson}</p>
+          <div className="hero-metrics">
+            <div>
+              <strong>{todayGame.xp} XP</strong>
+              <span>si completas hoy</span>
+            </div>
+            <div>
+              <strong>{streak} días</strong>
+              <span>de racha actual</span>
+            </div>
+          </div>
+        </section>
+
         <nav className="nav-tabs" aria-label="Secciones">
-          <button
-            className={activeTab === 'today' ? 'active' : ''}
-            onClick={() => setActiveTab('today')}
-          >
-            Hoy
+          <button className={activeTab === 'play' ? 'active' : ''} onClick={() => setActiveTab('play')}>
+            Jugar hoy
           </button>
-          <button
-            className={activeTab === 'library' ? 'active' : ''}
-            onClick={() => setActiveTab('library')}
-          >
-            Biblioteca
+          <button className={activeTab === 'cases' ? 'active' : ''} onClick={() => setActiveTab('cases')}>
+            Casos
           </button>
-          <button
-            className={activeTab === 'saved' ? 'active' : ''}
-            onClick={() => setActiveTab('saved')}
-          >
-            Guardadas
+          <button className={activeTab === 'saved' ? 'active' : ''} onClick={() => setActiveTab('saved')}>
+            Guardados
           </button>
-          <button
-            className={activeTab === 'progress' ? 'active' : ''}
-            onClick={() => setActiveTab('progress')}
-          >
-            Progreso
+          <button className={activeTab === 'paths' ? 'active' : ''} onClick={() => setActiveTab('paths')}>
+            Rutas
+          </button>
+          <button className={activeTab === 'ranking' ? 'active' : ''} onClick={() => setActiveTab('ranking')}>
+            Ranking
           </button>
         </nav>
 
         <section className="panel compact-panel">
-          <span className="panel-label">Resumen</span>
+          <span className="panel-label">Panel de progreso</span>
           <div className="stats-grid">
             <div>
-              <strong>{lessons.length}</strong>
-              <span>píldoras</span>
+              <strong>{gameDays.length}</strong>
+              <span>casos disponibles</span>
             </div>
             <div>
-              <strong>{savedIds.length}</strong>
-              <span>guardadas</span>
+              <strong>{completedIds.length}</strong>
+              <span>retos resueltos</span>
             </div>
             <div>
-              <strong>{readIds.length}</strong>
-              <span>leídas</span>
+              <strong>{totalXp}</strong>
+              <span>XP acumulada</span>
             </div>
             <div>
-              <strong>{completionRate}%</strong>
-              <span>avance</span>
+              <strong>{unlockedCount}/{gameDays.length}</strong>
+              <span>casos desbloqueados</span>
             </div>
           </div>
         </section>
       </aside>
 
       <main className="content">
-        {activeTab === 'today' && (
-          <section className="panel lesson-panel">
-            <div className="lesson-header">
-              <div>
-                <p className="eyebrow">Píldora del día</p>
-                <h2>{todayLesson.title}</h2>
+        {activeTab === 'play' && (
+          <section className="stack-layout">
+            <section className="panel intro-panel">
+              <div className="section-topbar">
+                <div>
+                  <p className="eyebrow">Píldora diaria</p>
+                  <h2>{todayGame.title}</h2>
+                </div>
+                <div className="chips">
+                  <span>{todayGame.category}</span>
+                  <span>{todayGame.readTime}</span>
+                  <span>{todayGame.difficulty}</span>
+                </div>
               </div>
-              <div className="chips">
-                <span>{todayLesson.category}</span>
-                <span>{todayLesson.readTime}</span>
-                <span>{todayLesson.level}</span>
+
+              <div className="pill-card">
+                <p className="lesson-label">Introducción</p>
+                <p className="summary">{todayGame.microLesson}</p>
+                <p>{todayGame.keyIdea}</p>
               </div>
-            </div>
 
-            <p className="summary">{todayLesson.summary}</p>
-            <p className="lesson-label">Por qué importa</p>
-            <p>{todayLesson.whyItMatters}</p>
+              <div className="simple-grid two-col-grid">
+                <article className="mini-card result-mini-card">
+                  <span>Campaña actual</span>
+                  <h3>{campaignStatus.title}</h3>
+                  <p>{campaignStatus.description}</p>
+                </article>
+                <article className="mini-card result-mini-card">
+                  <span>Siguiente desbloqueo</span>
+                  <h3>{nextCase.title}</h3>
+                  <p>
+                    {nextUnlockXp
+                      ? `Te faltan ${Math.max(nextUnlockXp - totalXp, 0)} XP para abrir este siguiente caso.`
+                      : 'Ya tienes todo el contenido actual abierto para explorar y completar.'}
+                  </p>
+                </article>
+              </div>
+            </section>
 
-            <div className="lesson-body">
-              {todayLesson.body.map((paragraph) => (
+            <section className="panel challenge-panel">
+              <div className="section-topbar">
+                <div>
+                  <p className="eyebrow">Reto del día</p>
+                  <h2>Toma una decisión</h2>
+                </div>
+                <div className="challenge-score">
+                  <strong>{todayGame.xp} XP</strong>
+                  <span>+{todayGame.streakBonus} bonus por racha</span>
+                </div>
+              </div>
+
+              <p className="challenge-prompt">{todayGame.challenge.prompt}</p>
+
+              <div className="option-grid">
+                {todayGame.challenge.options.map((option) => {
+                  const isChosen = answeredToday === option.id
+                  const reveal = challengeResolved && todayGame.challenge.correctId === option.id
+                  return (
+                    <button
+                      key={option.id}
+                      className={`option-card ${isChosen ? 'chosen' : ''} ${reveal ? 'correct' : ''}`}
+                      onClick={() => handleAnswer(todayGame.id, option.id)}
+                      disabled={challengeResolved}
+                    >
+                      <span className="option-letter">{option.id.toUpperCase()}</span>
+                      <span>{option.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {challengeResolved && (
+                <div className={`result-card ${isTodayCorrect ? 'win' : 'lose'}`}>
+                  <p className="lesson-label">Resolución inmediata</p>
+                  <h3>
+                    {isTodayCorrect
+                      ? todayGame.challenge.successTitle
+                      : todayGame.challenge.failureTitle}
+                  </h3>
+                  <p>
+                    {todayGame.challenge.options.find((option) => option.id === answeredToday)?.rationale}
+                  </p>
+                </div>
+              )}
+            </section>
+
+            <section className="panel resolution-panel">
+              <p className="eyebrow">Caso real</p>
+              <h2>{todayGame.caseResolution.title}</h2>
+              {todayGame.caseResolution.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </div>
+              <div className="source-note">
+                <span>Base del caso</span>
+                <p>{todayGame.caseResolution.source}</p>
+              </div>
+            </section>
 
-            <div className="callout">
-              <p className="lesson-label">Ejemplo</p>
-              <p>{todayLesson.example}</p>
-            </div>
-
-            <div className="callout subtle">
-              <p className="lesson-label">Aplicación práctica</p>
-              <p>{todayLesson.apply}</p>
-            </div>
-
-            <div className="reflection">
-              <p className="lesson-label">Pregunta final</p>
-              <p>{todayLesson.reflection}</p>
-            </div>
-
-            <div className="actions">
-              <button onClick={() => markRead(todayLesson.id)}>Marcar como leída</button>
-              <button className="secondary" onClick={() => toggleSaved(todayLesson.id)}>
-                {savedIds.includes(todayLesson.id) ? 'Quitar de guardadas' : 'Guardar para repasar'}
-              </button>
-            </div>
+            <section className="panel deep-dive-panel">
+              <p className="eyebrow">Ampliación</p>
+              <h2>{todayGame.deepDive.title}</h2>
+              {todayGame.deepDive.sections.map((section) => (
+                <article key={section.heading} className="deep-section">
+                  <h3>{section.heading}</h3>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </article>
+              ))}
+            </section>
           </section>
         )}
 
-        {activeTab === 'library' && (
+        {activeTab === 'cases' && (
           <section className="panel library-panel">
-            <div className="library-topbar">
+            <div className="section-topbar library-topbar">
               <div>
-                <p className="eyebrow">Biblioteca</p>
-                <h2>Lecciones disponibles</h2>
+                <p className="eyebrow">Biblioteca de casos</p>
+                <h2>Entrena con empresas reales</h2>
               </div>
-              <select
-                value={selectedCategory}
-                onChange={(event) => setSelectedCategory(event.target.value)}
-              >
+              <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}>
                 {categories.map((category) => (
                   <option key={category} value={category}>
                     {category}
@@ -319,41 +276,50 @@ function App() {
 
             <div className="library-layout">
               <div className="lesson-list">
-                {filteredLessons.map((lesson) => (
-                  <button
-                    key={lesson.id}
-                    className={`lesson-card ${selectedLesson.id === lesson.id ? 'selected' : ''}`}
-                    onClick={() => setSelectedLessonId(lesson.id)}
-                  >
-                    <div className="lesson-card-top">
-                      <span>{lesson.category}</span>
-                      <span>{lesson.readTime}</span>
-                    </div>
-                    <strong>{lesson.title}</strong>
-                    <p>{lesson.summary}</p>
-                  </button>
-                ))}
+                {filteredGames.map((day, index) => {
+                  const isUnlocked = index < unlockedCount
+                  return (
+                    <button
+                      key={day.id}
+                      className={`lesson-card ${selectedDay.id === day.id ? 'selected' : ''} ${!isUnlocked ? 'locked' : ''}`}
+                      onClick={() => isUnlocked && setSelectedDayId(day.id)}
+                    >
+                      <div className="lesson-card-top">
+                        <span>{day.category}</span>
+                        <span>{isUnlocked ? day.difficulty : 'Bloqueado'}</span>
+                      </div>
+                      <strong>{day.title}</strong>
+                      <p>{isUnlocked ? day.microLesson : 'Sigue avanzando para desbloquear este caso.'}</p>
+                    </button>
+                  )
+                })}
               </div>
 
               <article className="lesson-preview">
                 <div className="chips">
-                  <span>{selectedLesson.category}</span>
-                  <span>{selectedLesson.level}</span>
-                  {savedIds.includes(selectedLesson.id) && <span>Guardada</span>}
+                  <span>{selectedDay.category}</span>
+                  <span>{selectedDay.readTime}</span>
+                  <span>{selectedDay.xp} XP</span>
+                  {savedIds.includes(selectedDay.id) && <span>Guardado</span>}
                 </div>
-                <h3>{selectedLesson.title}</h3>
-                <p className="summary">{selectedLesson.summary}</p>
-                {selectedLesson.body.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+                <h3>{selectedDay.title}</h3>
+                <p className="summary">{selectedDay.microLesson}</p>
+                <p>{selectedDay.keyIdea}</p>
+                <div className="tag-row">
+                  {selectedDay.tags.map((tag) => (
+                    <span key={tag} className="tag-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
                 <div className="callout subtle">
-                  <p className="lesson-label">Aplicación práctica</p>
-                  <p>{selectedLesson.apply}</p>
+                  <p className="lesson-label">Qué entrenas</p>
+                  <p>{selectedDay.scoreboardNote}</p>
                 </div>
                 <div className="actions">
-                  <button onClick={() => markRead(selectedLesson.id)}>Marcar como leída</button>
-                  <button className="secondary" onClick={() => toggleSaved(selectedLesson.id)}>
-                    {savedIds.includes(selectedLesson.id) ? 'Quitar de guardadas' : 'Guardar'}
+                  <button onClick={() => setActiveTab('play')}>Ir al reto diario</button>
+                  <button className="secondary" onClick={() => toggleSaved(selectedDay.id)}>
+                    {savedIds.includes(selectedDay.id) ? 'Quitar de guardados' : 'Guardar caso'}
                   </button>
                 </div>
               </article>
@@ -363,20 +329,20 @@ function App() {
 
         {activeTab === 'saved' && (
           <section className="panel saved-panel">
-            <p className="eyebrow">Guardadas</p>
-            <h2>Tu banco de repaso</h2>
-            {savedLessons.length === 0 ? (
+            <p className="eyebrow">Guardados</p>
+            <h2>Casos para repasar y reutilizar</h2>
+            {savedGames.length === 0 ? (
               <p className="empty-state">
-                Aún no has guardado ninguna píldora. Cuando lo hagas, aparecerán aquí.
+                Todavía no has guardado casos. Guarda los que quieras revisar con más calma.
               </p>
             ) : (
               <div className="simple-grid">
-                {savedLessons.map((lesson) => (
-                  <article key={lesson.id} className="mini-card">
-                    <span>{lesson.category}</span>
-                    <h3>{lesson.title}</h3>
-                    <p>{lesson.summary}</p>
-                    <button className="text-button" onClick={() => toggleSaved(lesson.id)}>
+                {savedGames.map((day) => (
+                  <article key={day.id} className="mini-card">
+                    <span>{day.category}</span>
+                    <h3>{day.title}</h3>
+                    <p>{day.keyIdea}</p>
+                    <button className="text-button" onClick={() => toggleSaved(day.id)}>
                       Quitar
                     </button>
                   </article>
@@ -386,50 +352,174 @@ function App() {
           </section>
         )}
 
-        {activeTab === 'progress' && (
-          <section className="panel progress-panel">
-            <p className="eyebrow">Progreso</p>
-            <h2>Cómo va el hábito</h2>
-
-            <div className="progress-hero">
-              <div>
-                <strong>{completionRate}%</strong>
-                <span>completado</span>
+        {activeTab === 'paths' && (
+          <section className="stack-layout">
+            <section className="panel progress-panel">
+              <p className="eyebrow">Rutas de aprendizaje</p>
+              <h2>Progresión más clara y menos sensación de demo</h2>
+              <div className="simple-grid">
+                {pathProgress.map((path) => (
+                  <article key={path.id} className="mini-card result-mini-card">
+                    <span>{path.completed}/{path.total} completados</span>
+                    <h3>{path.title}</h3>
+                    <p>{path.description}</p>
+                    <div className="progress-bar" aria-hidden="true">
+                      <span style={{ width: `${path.percent}%` }} />
+                    </div>
+                  </article>
+                ))}
               </div>
-              <div>
-                <strong>{readIds.length}</strong>
-                <span>lecciones leídas</span>
-              </div>
-              <div>
-                <strong>{lessons.length - readIds.length}</strong>
-                <span>pendientes</span>
-              </div>
-            </div>
+            </section>
 
-            <div className="progress-bar" aria-hidden="true">
-              <span style={{ width: `${completionRate}%` }} />
-            </div>
-
-            <div className="simple-grid">
-              {readLessons.map((lesson) => (
-                <article key={lesson.id} className="mini-card">
-                  <span>{lesson.category}</span>
-                  <h3>{lesson.title}</h3>
-                  <p>{lesson.reflection}</p>
+            <section className="panel progress-panel">
+              <p className="eyebrow">Sistema de desbloqueo</p>
+              <h2>Más tensión de producto</h2>
+              <div className="simple-grid">
+                <article className="mini-card result-mini-card">
+                  <span>Estado actual</span>
+                  <h3>{unlockedCount} casos desbloqueados</h3>
+                  <p>
+                    Cada 120 XP se desbloquea el siguiente caso. La idea es reforzar retorno y sensación de avance.
+                  </p>
+                  {nextUnlockXp ? (
+                    <strong>Próximo desbloqueo en {Math.max(nextUnlockXp - totalXp, 0)} XP</strong>
+                  ) : (
+                    <strong>Todo el contenido actual está desbloqueado</strong>
+                  )}
                 </article>
-              ))}
-            </div>
+              </div>
+            </section>
+          </section>
+        )}
 
-            {readLessons.length === 0 && (
-              <p className="empty-state">
-                Todavía no has marcado ninguna como leída. En cuanto empieces, aquí verás tu avance.
-              </p>
-            )}
+        {activeTab === 'ranking' && (
+          <section className="stack-layout">
+            <section className="panel ranking-hero">
+              <p className="eyebrow">Clasificación</p>
+              <h2>{rankingLabel}</h2>
+              <div className="progress-hero">
+                <div>
+                  <strong>{totalXp}</strong>
+                  <span>XP acumulada</span>
+                </div>
+                <div>
+                  <strong>{streak}</strong>
+                  <span>racha actual</span>
+                </div>
+                <div>
+                  <strong>{completedIds.length}</strong>
+                  <span>retos completados</span>
+                </div>
+                <div>
+                  <strong>{completionRate}%</strong>
+                  <span>campaña completada</span>
+                </div>
+              </div>
+              <div className="progress-bar" aria-hidden="true">
+                <span style={{ width: `${completionRate}%` }} />
+              </div>
+              <div className="simple-grid top-gap">
+                <article className="mini-card result-mini-card">
+                  <span>Próximo rango</span>
+                  <h3>{nextRankXp ? 'Siguiente ascenso disponible' : 'Rango máximo actual'}</h3>
+                  <p>
+                    {nextRankXp
+                      ? `Te faltan ${Math.max(nextRankXp - totalXp, 0)} XP para subir al siguiente rango.`
+                      : 'Ya has alcanzado el rango más alto definido en esta versión.'}
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section className="panel progress-panel">
+              <p className="eyebrow">Histórico de resultados</p>
+              <h2>Tu campaña de aprendizaje</h2>
+              {completedGames.length === 0 ? (
+                <p className="empty-state">
+                  Aún no has completado retos. Cuando empieces, aquí verás tu historial.
+                </p>
+              ) : (
+                <div className="simple-grid">
+                  {completedGames.map((day) => {
+                    const isCorrect = answers[day.id] === day.challenge.correctId
+                    return (
+                      <article key={day.id} className="mini-card result-mini-card">
+                        <span>{day.category}</span>
+                        <h3>{day.title}</h3>
+                        <p>{isCorrect ? 'Resolviste bien el caso.' : 'Caso completado con aprendizaje pendiente.'}</p>
+                        <strong>{`+${getEarnedXp(day, answers[day.id])} XP`}</strong>
+                      </article>
+                    )
+                  })}
+                </div>
+              )}
+            </section>
           </section>
         )}
       </main>
     </div>
   )
+}
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function calculateStreak(completedIds) {
+  if (completedIds.length === 0) return 0
+  return Math.min(completedIds.length, 7)
+}
+
+function getEarnedXp(day, answerId) {
+  if (!answerId) return 0
+  return answerId === day.challenge.correctId ? day.xp : Math.round(day.xp * 0.4)
+}
+
+function getRanking(totalXp) {
+  if (totalXp >= 550) return 'Director de criterio'
+  if (totalXp >= 350) return 'Manager de alto potencial'
+  if (totalXp >= 180) return 'Operador estratégico'
+  return 'Analista en ascenso'
+}
+
+function getNextRankXp(totalXp) {
+  if (totalXp < 180) return 180
+  if (totalXp < 350) return 350
+  if (totalXp < 550) return 550
+  return null
+}
+
+function getCampaignStatus(totalXp) {
+  if (totalXp >= 700) {
+    return {
+      title: 'Liga directiva avanzada',
+      description: 'Ya estás en una fase donde la app puede comportarse más como un gimnasio de criterio que como una simple biblioteca.',
+    }
+  }
+
+  if (totalXp >= 420) {
+    return {
+      title: 'Campaña de consolidación',
+      description: 'Estás dejando atrás la fase de descubrimiento y entrando en una de profundidad y repetición inteligente.',
+    }
+  }
+
+  if (totalXp >= 180) {
+    return {
+      title: 'Campaña de aceleración',
+      description: 'Ya hay suficiente base como para que el progreso se note y el sistema empiece a empujar el hábito.',
+    }
+  }
+
+  return {
+    title: 'Campaña de arranque',
+    description: 'La prioridad aquí es construir tracción: primeros casos, primeras victorias y sensación clara de avance.',
+  }
 }
 
 export default App
